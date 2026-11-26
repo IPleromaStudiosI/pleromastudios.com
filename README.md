@@ -29,7 +29,7 @@ The look lives in `assets/css/site.css`. The behaviour lives in `assets/js/site.
 - `newsletterAction` — paste the form URL from Kit or MailerLite once the account exists. Until then the form tells people signups open soon and points them to Discord.
 - `heroVideo` — set to `true` after adding a looping video at `assets/video/hero.mp4` (keep it under ~10 MB, no sound needed).
 
-**The trailer button** links to the YouTube channel. To link the trailer itself, search the pages for `UCAHSgf9oYVnLiyJPHW9-ACw` and replace those links with the trailer's YouTube URL.
+**The trailer buttons** play the official trailer (YouTube video `uBv7xAggQvs`). To swap in a new trailer, search the pages for `uBv7xAggQvs` and replace it with the new video ID. The footer YouTube icon links to the channel.
 
 ## Hosting
 
