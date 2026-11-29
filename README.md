@@ -29,8 +29,18 @@ The look lives in `assets/css/site.css`. The behaviour lives in `assets/js/site.
 - `newsletterAction` — paste the form URL from Kit or MailerLite once the account exists. Until then the form tells people signups open soon and points them to Discord.
 - `heroVideo` — set to `true` after adding a looping video at `assets/video/hero.mp4` (keep it under ~10 MB, no sound needed).
 
-**The trailer buttons** play the official trailer (YouTube video `uBv7xAggQvs`). To swap in a new trailer, search the pages for `uBv7xAggQvs` and replace it with the new video ID. The footer YouTube icon links to the channel.
+**The featured video** is set in `build/build.py` (`FEATURED_ID`); see "Featured video" below. The footer YouTube link goes to the channel.
 
 ## Hosting
 
 Hosted free on GitHub Pages. `CNAME` tells GitHub the address is `pleromastudios.com`. `.nojekyll` tells GitHub to serve the files as they are. Don't delete either.
+
+## Featured video (added 29 Nov 2026)
+The home page and Media page show one embedded video. To feature a newer video, open `build/build.py`,
+change `FEATURED_ID` (the part after `v=` in the YouTube link), `FEATURED_TITLE` and, if you like,
+`FEATURED_POSTER` (the still shown before it plays), then rebuild.
+
+## Colours (29 Nov 2026)
+The only accent is the logo's light blue: `--accent` and `--accent-hi` in `assets/css/site.css`.
+No red or orange anywhere. The WORLDS ANTHROPOS logo image (`assets/img/art/logo.png`, `logo-sm.png`)
+is the title on every page.

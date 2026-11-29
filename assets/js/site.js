@@ -157,3 +157,16 @@ const SITE = {
     if (typed === "wayfinder") window.location.href = "wayfinder.html";
   });
 })();
+
+/* Featured video: show the poster first, load YouTube only when clicked (keeps the page fast). */
+document.querySelectorAll("[data-yt]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var box = btn.parentElement, id = btn.getAttribute("data-yt");
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    f.title = btn.getAttribute("aria-label") || "Video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    box.replaceChild(f, btn);
+  });
+});
