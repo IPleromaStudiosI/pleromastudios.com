@@ -429,3 +429,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .char img { height: 440px; object-fit: cover; object-position: 50% 0; align-self: auto; }
   .char > div { padding: 0 18px 22px; }
 }
+
+/* ---------- press kit ---------- */
+.pk-grid { display: grid; gap: clamp(32px, 5vw, 64px); }
+@media (min-width: 960px) { .pk-grid { grid-template-columns: 5fr 7fr; } }
+.pk-copy h3 { font-family: var(--f-mono); font-size: var(--t-small); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-hi); margin: 22px 0 8px; }
+.pk-copy p { color: var(--ash); max-width: 64ch; }
+.pk-copy p + p { margin-top: 12px; }
+.pk-tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.pk-tile { display: grid; gap: 8px; color: var(--ash); font-size: .875rem; text-decoration: none; }
+.pk-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--seam); background: #0B1017; transition: border-color .2s; }
+.pk-tile:hover img { border-color: var(--accent); }
+.pk-tile:hover span { color: var(--bone); }
+.pk-tile img[src$=".png"] { object-fit: contain; padding: 10px; }
