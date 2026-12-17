@@ -325,6 +325,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .post p { color: var(--ash); max-width: 64ch; }
 .post p + p { margin-top: 12px; }
 .post img { margin-top: 18px; border: 1px solid var(--seam); }
+.post-lead { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; margin: 4px 0 18px; }
+.post-list { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 70ch; }
+.post-list li { color: var(--ash); padding-left: 18px; position: relative; }
+.post-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); }
+.post-list b, .post p b { color: var(--bone); }
+.post kbd { font-family: var(--f-mono); font-size: .8125rem; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent-hi); border-radius: 3px; }
+.post-gallery { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); margin: 18px 0 22px; }
+.post-gallery button { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.post-gallery img { margin: 0; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: border-color .2s; }
+.post-gallery button:hover img { border-color: var(--accent); }
 
 /* ---------- studio ---------- */
 .facts { margin: 0; display: grid; border-top: 1px solid var(--seam); font-family: var(--f-mono); font-size: 0.9375rem; }
