@@ -402,3 +402,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- characters (World page) — after Anthony's profile cards ---------- */
+.chars { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
+.char { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: start; background: #0B1220 url("../img/cast-grid.jpg") center / cover; border: 1px solid var(--seam); overflow: hidden; }
+.char img { width: 100%; height: auto; align-self: end; }
+.char > div { padding: clamp(18px, 2.6vw, 30px) clamp(16px, 2.4vw, 28px) clamp(18px, 2.6vw, 28px) 0; display: grid; align-content: start; gap: 6px; min-width: 0; }
+.char h3 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: .95; text-transform: uppercase; letter-spacing: .02em; color: var(--accent); }
+.char-title { font-size: 1.25rem; color: var(--accent); margin: 0 0 10px; }
+.char-role { margin: 0 0 6px; color: var(--ash); font-size: .9375rem; display: grid; }
+.char-role b { color: var(--bone); font-weight: 600; font-size: 1.125rem; }
+.char-desc { margin: 0; padding: 16px 18px; border: 1px solid rgba(237,239,242,.22); border-radius: 14px; background: rgba(5,7,12,.72); color: var(--bone); font-size: .9688rem; line-height: 1.6; }
+.char-desc strong { color: var(--bone); }
+@media (max-width: 560px) {
+  .char { grid-template-columns: 1fr; }
+  .char img { height: 440px; object-fit: cover; object-position: 50% 0; align-self: auto; }
+  .char > div { padding: 0 18px 22px; }
+}
