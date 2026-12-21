@@ -442,3 +442,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pk-tile:hover img { border-color: var(--accent); }
 .pk-tile:hover span { color: var(--bone); }
 .pk-tile img[src$=".png"] { object-fit: contain; padding: 10px; }
+
+/* ---------- team with portraits (Studio page, 20 Dec) ---------- */
+.team .member { border-top: 0; padding: 0; display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 18px; align-items: center; background: linear-gradient(90deg, rgba(70,214,240,.06), transparent); border-left: 3px solid var(--accent); padding: 14px 16px; }
+.team .member img { width: 112px; height: auto; }
+.team .member > div { display: grid; gap: 8px; border: 0; padding: 0; }
+.team .member h3 { font-size: 1.6rem; }
+.team .member p { color: var(--bone); font-size: 1rem; line-height: 1.5; }
+.team .member h3 { color: #C9A35B; }
