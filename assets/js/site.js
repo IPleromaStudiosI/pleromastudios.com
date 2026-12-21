@@ -170,3 +170,22 @@ document.querySelectorAll("[data-yt]").forEach(function (btn) {
     box.replaceChild(f, btn);
   });
 });
+
+/* Launch countdown: T-minus to 12 Nov 2027, 10:00 PST (Steam release). */
+(function () {
+  var el = document.querySelector(".cd-clock[data-launch]");
+  if (!el) return;
+  var launch = Date.parse(el.getAttribute("data-launch"));
+  var parts = {};
+  el.querySelectorAll("[data-u]").forEach(function (n) { parts[n.getAttribute("data-u")] = n; });
+  function pad(n, w) { n = String(n); while (n.length < w) n = "0" + n; return n; }
+  function tick() {
+    var ms = Math.max(0, launch - Date.now()), s = Math.floor(ms / 1000);
+    parts.d.textContent = pad(Math.floor(s / 86400), 3);
+    parts.h.textContent = pad(Math.floor(s % 86400 / 3600), 2);
+    parts.m.textContent = pad(Math.floor(s % 3600 / 60), 2);
+    parts.s.textContent = pad(s % 60, 2);
+    el.setAttribute("aria-label", Math.floor(s / 86400) + " days until launch");
+  }
+  tick(); setInterval(tick, 1000);
+})();
