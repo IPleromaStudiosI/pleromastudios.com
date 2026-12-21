@@ -189,3 +189,23 @@ document.querySelectorAll("[data-yt]").forEach(function (btn) {
   }
   tick(); setInterval(tick, 1000);
 })();
+
+/* Pillars carousel (Home). Arrows, dots, swipe; auto-advances every 7 s until touched. */
+(function () {
+  var root = document.querySelector(".pillars"); if (!root) return;
+  var track = root.querySelector(".pillar-track"), slides = root.querySelectorAll(".pillar"),
+      dots = root.querySelectorAll(".pillar-dots button"), i = 0, n = slides.length, timer;
+  function go(k) {
+    i = (k + n) % n; track.style.transform = "translateX(" + (-100 * i) + "%)";
+    slides.forEach(function (s, j) { s.setAttribute("aria-hidden", j === i ? "false" : "true"); });
+    dots.forEach(function (d, j) { if (j === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+  }
+  function stop() { clearInterval(timer); }
+  root.querySelector(".prev").addEventListener("click", function () { stop(); go(i - 1); });
+  root.querySelector(".next").addEventListener("click", function () { stop(); go(i + 1); });
+  dots.forEach(function (d, j) { d.addEventListener("click", function () { stop(); go(j); }); });
+  var x0 = null;
+  root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { stop(); go(i + (dx < 0 ? 1 : -1)); } x0 = null; });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(function () { go(i + 1); }, 7000);
+})();
